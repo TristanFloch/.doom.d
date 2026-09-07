@@ -358,18 +358,7 @@ See URL `https://github.com/golangci/golangci-lint'."
   (add-to-list 'copilot-indentation-alist '(go-mode 4)))
 
 
-(with-eval-after-load 'gptel
-  (defun my/gptel-api-key-from-environment (&optional var)
-    "From gptel's README:
-https://github.com/karthink/gptel?tab=readme-ov-file#optional-reading-api-keys-from-environment-variables"
-    (lambda ()
-      (getenv (or var                     ;provided key
-                  (thread-first           ;or fall back to <TYPE>_API_KEY
-                    (type-of gptel-backend)
-                    (symbol-name)
-                    (substring 6)
-                    (upcase)
-                    (concat "_API_KEY"))))))
-  (gptel-make-anthropic "Claude"
-    :key (my/gptel-api-key-from-environment "ANTHROPIC_API_KEY")
-    :stream t))
+(with-eval-after-load 'agent-shell
+  (setq agent-shell-anthropic-authentication
+        ;; Authenticate through Claude Code's login, not an API key
+        (agent-shell-anthropic-make-authentication :login t)))
