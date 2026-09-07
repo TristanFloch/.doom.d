@@ -38,7 +38,7 @@
 (setq doom-themes-treemacs-theme "doom-colors")
 (setq doom-themes-treemacs-enable-variable-pitch nil)
 
-(after! treemacs
+(with-eval-after-load 'treemacs
   (setq treemacs-show-cursor t))
 
 ;; (display-battery-mode t)
@@ -66,17 +66,17 @@
 
 ;; Only used if doom-dashboard is enabled
 
-(setq! my/data-dir (concat doom-user-dir "data/"))
+(setq my/data-dir (concat doom-user-dir "data/"))
 (defun my/file-to-string (file)
   "File to string function"
   (with-temp-buffer
     (insert-file-contents file)
     (string-trim (buffer-string))))
 
-(setq! fancy-splash-image (concat my/data-dir "doom-256.png"))
+(setq fancy-splash-image (concat my/data-dir "doom-256.png"))
 
-(setq! org-directory "~/Documents/orgfiles/")
-(after! org
+(setq org-directory "~/Documents/orgfiles/")
+(with-eval-after-load 'org
   ;; (require 'org-superstar)
   ;; (add-hook 'org-mode-hook (lambda() (org-superstar-mode 1)))
   (setq org-ellipsis " ▾"
@@ -94,34 +94,34 @@
                  :immediate-finish t
                  :prepend t)))
 
-(after! company
+(with-eval-after-load 'company
   (setq company-idle-delay 0))
 
-(after! corfu
-  (setq! corfu-auto-delay 0.1
-         corfu-preview-current nil
-         corfu-max-width 70
-         corfu-preselect t
-         +corfu-want-minibuffer-completion nil
-         +corfu-want-tab-prefer-navigating-snippets t))
+(with-eval-after-load 'corfu
+  (setq corfu-auto-delay 0.1
+        corfu-preview-current nil
+        corfu-max-width 70
+        corfu-preselect t
+        +corfu-want-minibuffer-completion nil
+        +corfu-want-tab-prefer-navigating-snippets t))
 
-(after! org-agenda
+(with-eval-after-load 'org-agenda
   (setq org-agenda-span 'week)
   (setq org-agenda-start-with-log-mode '(clock))
   (add-to-list 'org-agenda-files (concat org-directory "calendars/")))
 
-(after! org-download
+(with-eval-after-load 'org-download
   (setq-default org-download-image-dir "./.images/"
                 org-download-heading-lvl nil))
 
 (add-hook! '(c-mode c++-mode)
   (c-set-style "user")
-  (after! lsp-mode
-    (setq! lsp-ui-sideline-show-code-actions nil)))
+  (with-eval-after-load 'lsp-mode
+    (setq lsp-ui-sideline-show-code-actions nil)))
 
 (add-hook! c++-mode
-  (setq! flycheck-clang-language-standard "c++20")
-  (setq! flycheck-gcc-language-standard "c++20")
+  (setq flycheck-clang-language-standard "c++20")
+  (setq flycheck-gcc-language-standard "c++20")
   )
 
 (setq-hook! 'rust-mode-hook +format-with 'lsp)
@@ -178,22 +178,22 @@
                 :desc "Swap workspace left" "H" '+workspace/swap-left
                 :desc "Swap workspace right" "L" '+workspace/swap-right)))
 
-(after! lsp-mode
-  (setq! lsp-headerline-breadcrumb-segments '(project file symbols)
-         lsp-headerline-breadcrumb-enable t
-         lsp-ui-doc-show-with-cursor nil
-         lsp-ui-doc-show-with-mouse t
-         lsp-clangd-binary-path (executable-find "clangd")
-         lsp-clients-clangd-args '("--enable-config"
-                                   "--clang-tidy"
-                                   "--header-insertion=never"
-                                   "--header-insertion-decorators=0"
-                                   "--limit-results=20"
-                                   "--pch-storage=memory")
-         lsp-pylsp-plugins-black-enabled t ; formatter
-         lsp-pylsp-plugins-flake8-enabled t ; linter
-         lsp-pylsp-plugins-mypy-enabled t ; type error hints
-         ))
+(with-eval-after-load 'lsp-mode
+  (setq lsp-headerline-breadcrumb-segments '(project file symbols)
+        lsp-headerline-breadcrumb-enable t
+        lsp-ui-doc-show-with-cursor nil
+        lsp-ui-doc-show-with-mouse t
+        lsp-clangd-binary-path (executable-find "clangd")
+        lsp-clients-clangd-args '("--enable-config"
+                                  "--clang-tidy"
+                                  "--header-insertion=never"
+                                  "--header-insertion-decorators=0"
+                                  "--limit-results=20"
+                                  "--pch-storage=memory")
+        lsp-pylsp-plugins-black-enabled t ; formatter
+        lsp-pylsp-plugins-flake8-enabled t ; linter
+        lsp-pylsp-plugins-mypy-enabled t ; type error hints
+        ))
 
 ;; Add-on, else it loses the primary slot to svelte-ls. Set before load.
 (setq lsp-tailwindcss-add-on-mode t)
@@ -201,10 +201,10 @@
 ;; lsp-tailwindcss runs `node <server.js> --stdio`; point it at the Nix server
 ;; (itself a node script) instead of its broken auto-download.
 (with-eval-after-load 'lsp-tailwindcss
-  (setopt lsp-tailwindcss-server-path
-          (expand-file-name "~/.nix-profile/bin/tailwindcss-language-server")))
+  (setq lsp-tailwindcss-server-path
+        (expand-file-name "~/.nix-profile/bin/tailwindcss-language-server")))
 
-(after! flycheck-golangci-lint
+(with-eval-after-load 'flycheck-golangci-lint
   ;; Redefine the checker to add the missing `:working-directory` property.
   (flycheck-define-checker golangci-lint
     "A Go syntax checker using golangci-lint.
@@ -265,24 +265,23 @@ See URL `https://github.com/golangci/golangci-lint'."
               )
   +format-with-lsp nil)
 (setq-hook! 'python-mode-hook +format-with 'black)
-(setq! +format-on-save-disabled-modes
-       '(python-mode
-         protobuf-mode))
+(setq +format-on-save-disabled-modes
+      '(python-mode
+        protobuf-mode))
 
-(after! org-noter
+(with-eval-after-load 'org-noter
   (map! :map pdf-view-mode-map
         :ni "i" 'org-noter-insert-note)
-  (setq! org-noter-always-create-frame nil
-         org-noter-doc-split-fraction '(0.6 0.4)))
+  (setq org-noter-always-create-frame nil
+        org-noter-doc-split-fraction '(0.6 0.4)))
 
-(after! web-mode
-  (setq! typescript-indent-level 2
-         css-indent-offset 2
-         web-mode-code-indent-offset 2
-         web-mode-css-indent-offset 2))
+(with-eval-after-load 'web-mode
+  (setq typescript-indent-level 2
+        css-indent-offset 2
+        web-mode-code-indent-offset 2
+        web-mode-css-indent-offset 2))
 
-(after! magit
-  :config
+(with-eval-after-load 'magit
   (transient-append-suffix 'magit-push "-u"
     '(1 "-s" "Skip GitLab pipeline" "--push-option=ci.skip"))
   (transient-append-suffix 'magit-push "-u"
@@ -298,20 +297,20 @@ See URL `https://github.com/golangci/golangci-lint'."
 (use-package! lsp-dart
   :after dart-mode
   :config
-  (setq! lsp-dart-dap-flutter-hot-reload-on-save t)
+  (setq lsp-dart-dap-flutter-hot-reload-on-save t)
   (set-popup-rule! "\\*Flutter\\*"
     :size 0.4
     :select t
     :ttl nil ; do not kill on dismiss
     ))
 
-(after! dirvish
-  (setq! dirvish-quick-access-entries
-         `(("h" "~/"                          "Home")
-           ("d" "~/Downloads/"                "Downloads")
-           ("e" ,user-emacs-directory         "Emacs user directory"))
-         ;; dirvish-attributes '(vc-state file-size nerd-icons subtree-state collapse)
-         )
+(with-eval-after-load 'dirvish
+  (setopt dirvish-quick-access-entries
+          `(("h" "~/"                          "Home")
+            ("d" "~/Downloads/"                "Downloads")
+            ("e" ,user-emacs-directory         "Emacs user directory"))
+          ;; dirvish-attributes '(vc-state file-size nerd-icons subtree-state collapse)
+          )
   (push 'collapse dirvish-attributes)
   (custom-set-faces!
     '(dirvish-hl-line :inherit treemacs-hl-line-face)) ; softer than default (which is highlight)
@@ -328,7 +327,9 @@ See URL `https://github.com/golangci/golangci-lint'."
               scroll-margin 0)
   :config (ultra-scroll-mode t))
 
-(setq! shell-file-name (executable-find "fish"))
+(setq shell-file-name (executable-find "bash"))
+(setq vterm-shell (executable-find "fish"))
+(setq-default explicit-shell-file-name (executable-find "fish"))
 
 (use-package! copilot
   :hook (prog-mode . copilot-mode)
