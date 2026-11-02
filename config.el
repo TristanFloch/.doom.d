@@ -282,6 +282,12 @@ See URL `https://github.com/golangci/golangci-lint'."
         web-mode-css-indent-offset 2))
 
 (with-eval-after-load 'magit
+  (when (eq system-type 'darwin)
+    ;; Apple's launcher avoids the intermittent mcxalr execution denials.
+    ;; Select Command Line Tools Git for Magit's subprocesses.
+    (setq magit-git-executable "/usr/bin/git")
+    (add-to-list 'magit-git-environment
+                 "DEVELOPER_DIR=/Library/Developer/CommandLineTools"))
   (transient-append-suffix 'magit-push "-u"
     '(1 "-s" "Skip GitLab pipeline" "--push-option=ci.skip"))
   (transient-append-suffix 'magit-push "-u"
