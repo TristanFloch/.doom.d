@@ -368,3 +368,7 @@ See URL `https://github.com/golangci/golangci-lint'."
   (setq agent-shell-anthropic-authentication
         ;; Authenticate through Claude Code's login, not an API key
         (agent-shell-anthropic-make-authentication :login t)))
+
+(use-package! lua-mode
+  :init
+  (setq lsp-clients-lua-language-server-bin (executable-find "lua-language-server")))
