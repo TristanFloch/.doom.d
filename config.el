@@ -264,9 +264,13 @@ See URL `https://github.com/golangci/golangci-lint'."
               ;; c-mode-hook
               )
   +format-with-lsp nil)
-(setq-hook! 'python-mode-hook +format-with 'black)
+
+(with-eval-after-load 'python
+  (set-formatter! 'ruff :modes '(python-mode python-ts-mode)))
+
 (setq +format-on-save-disabled-modes
-      '(python-mode
+      '(;; python-mode
+        ;; python-ts-mode
         protobuf-mode))
 
 (with-eval-after-load 'org-noter
