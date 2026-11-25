@@ -27,7 +27,8 @@
 ;; `load-theme' function. This is the default:
 
 (setq doom-font (font-spec :family "Iosevka Nerd Font Mono" :weight 'light :size 17)
-      doom-variable-pitch-font (font-spec :family "Ubuntu Nerd Font" :weight 'light :size 18))
+      doom-variable-pitch-font (font-spec :family "Ubuntu Nerd Font" :weight 'light :size 18)
+      nerd-icons-font-family "Iosevka Nerd Font Mono")
 
 ;; (setq catppuccin-flavor 'mocha) ;; or 'latte, 'macchiato, or 'frappe
 ;; (setq doom-theme 'doom-tokyo-night)
