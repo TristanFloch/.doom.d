@@ -84,6 +84,8 @@
         org-startup-folded t
         org-cycle-include-plain-lists 'integrate
         )
+  (setq org-todo-keyword-faces
+        (assoc-delete-all "KILL" org-todo-keyword-faces)) ; show KILL like DONE instead of Doom's red
   (add-to-list 'org-capture-templates
                '("b" "Book" entry (file+headline "books.org" "Books")
                  "* %^{Author} - %^{Title} %^g\n"
